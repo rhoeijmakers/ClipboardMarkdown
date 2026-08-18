@@ -47,6 +47,8 @@ enum ClipboardManager {
             "<code[^>]*>",             // inline code
             "<[uo]l[^>]*>",            // lists
             "<a\\s[^>]*href=",         // links
+            "<strong[^>]*>",           // bold
+            "<em[^>]*>",               // italic
         ]
         let lower = html.lowercased()
         return patterns.contains { pattern in
