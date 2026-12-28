@@ -62,8 +62,8 @@ enum HTMLToMarkdown {
         //     These are literal characters in the HTML, not actual formatting
         s = replaceAll(s, pattern: #"\\[*_]"#, with: "")
 
-        // 13. Collapse empty bold/italic markers left over after cleanup
-        s = replaceAll(s, pattern: #"\*{2,}"#, with: "")
+        // 13. Collapse empty bold/italic markers left over after cleanup (4+ asterisks = adjacent empty markers)
+        s = replaceAll(s, pattern: #"\*{4,}"#, with: "")
 
         // 14. Collapse excessive blank lines
         s = replaceAll(s, pattern: "\n{3,}", with: "\n\n")
